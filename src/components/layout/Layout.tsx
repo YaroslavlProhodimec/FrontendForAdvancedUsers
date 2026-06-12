@@ -1,3 +1,5 @@
+'use client'
+
 import { type PropsWithChildren, useState } from 'react'
 
 import { cn } from '@/utils/cn'
@@ -9,6 +11,11 @@ import styles from './Layout.module.scss'
 
 export function Layout({ children }: PropsWithChildren<unknown>) {
 	const [isShowedSidebar, setIsShowedSidebar] = useState(true)
+
+	const toggleSidebar = () => {
+		setIsShowedSidebar(!isShowedSidebar)
+	}
+
 	return (
 		<main
 			className={cn(
@@ -16,7 +23,7 @@ export function Layout({ children }: PropsWithChildren<unknown>) {
 				isShowedSidebar ? styles.showedSidebar : styles.hiddenSidebar,
 			)}
 		>
-			<Sidebar />
+			<Sidebar toggleSidebar={toggleSidebar} />
 			<Content>{children}</Content>
 		</main>
 	)

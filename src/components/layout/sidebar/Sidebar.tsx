@@ -4,10 +4,14 @@ import { MORE_SIDEBAR_DATA, SIDEBAR_DATA } from '@/components/layout/sidebar/sid
 
 import { SidebarSubscription } from './menus/subscriptions/SidebarSubscription'
 
-export function Sidebar() {
+interface Props {
+	toggleSidebar: () => void
+}
+
+export function Sidebar({ toggleSidebar }: Props) {
 	return (
-		<aside className='w-60 p-layout border-r border-border'>
-			<SidebarHeader />
+		<aside className='p-layout border-r border-border whitespace-nowrap overflow-hidden'>
+			<SidebarHeader toggleSidebar={toggleSidebar} />
 			<SidebarMenu menu={SIDEBAR_DATA} />
 			<SidebarSubscription />
 			<SidebarMenu
